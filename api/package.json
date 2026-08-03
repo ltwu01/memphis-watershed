@@ -1,0 +1,17 @@
+{
+  "name": "memphis-watershed-api",
+  "version": "1.0.0",
+  "description": "REST API serving Memphis watershed monitoring data from PostgreSQL",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  }
+}
