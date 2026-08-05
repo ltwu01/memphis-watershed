@@ -1,3 +1,8 @@
+/**
+ * Station API route handlers.
+ * Uses the shared PostgreSQL pool to retrieve station data and measurement history.
+ */
+
 const express = require("express");
 const router = express.Router();
 const pool = require("../db");

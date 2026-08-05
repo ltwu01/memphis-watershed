@@ -1,0 +1,63 @@
+/* 
+   Design tokens and accessibility
+*/
+
+:root {
+  /* Palette */
+  --deep: #12282b;        /* river at dusk, primary background */
+  --panel: #1a3339;        /* slightly raised surface */
+  --panel-line: #2a4a4f;    /* hairline borders on dark surfaces */
+  --sand: #d9c7a0;          /* sediment tan, primary text on dark */
+  --sand-dim: #a99878;      /* muted secondary text */
+  --mud: #a67c3f;            /* accent for links, active state */
+  --mud-bright: #c99a52;
+
+  /* River health readings */
+  --moss: #5c8c5a;    /* healthy */
+  --silt: #c99a3f;     /* warning/elevated turbidity */
+  --rust: #b8562f;      /* poor/alert */
+
+  --ink: #0c1a1c;         /* darkest, for shadows/depth */
+  --paper: #f4efe3;         /* light surface, for cards */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--deep);
+  color: var(--sand);
+  font-family: var(--font-body);
+}
+
+a { color: var(--mud-bright); }
+
+::selection {
+  background: var(--mud);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus; accessibility floor */
+:focus-visible {
+  outline: 2px solid var(--mud-bright);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

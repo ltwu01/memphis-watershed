@@ -1,0 +1,252 @@
+/*
+   Layout and components; design tokens live in index.css
+*/
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 40px clamp(20px, 5vw, 64px) 32px;
+  border-bottom: 1px solid var(--panel-line);
+}
+
+.header__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mud-bright);
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.header__sub {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--sand-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Staff gauge motif */
+.header__gauge {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 64px;
+}
+.header__gauge span {
+  width: 6px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(to top, var(--mud), var(--mud-bright));
+}
+.hero__gauge span:nth-child(1) { height: 22px; }
+.hero__gauge span:nth-child(2) { height: 38px; }
+.hero__gauge span:nth-child(3) { height: 58px; background: linear-gradient(to top, var(--moss), #7fb87c); }
+.hero__gauge span:nth-child(4) { height: 30px; }
+.hero__gauge span:nth-child(5) { height: 46px; }
+
+.app__error {
+  margin: 0;
+  padding: 12px clamp(20px, 5vw, 64px);
+  background: rgba(184, 86, 47, 0.15);
+  color: #e0a488;
+  font-size: 14px;
+  border-bottom: 1px solid var(--panel-line);
+}
+
+/* ---------- Main layout ---------- */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 320px auto;
+  }
+}
+
+.layout__sidebar {
+  border-right: 1px solid var(--panel-line);
+  overflow-y: auto;
+  background: var(--panel);
+}
+
+.layout__map {
+  position: relative;
+}
+
+.layout__detail {
+  border-left: 1px solid var(--panel-line);
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+/* ---------- Station list ---------- */
+.station-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+}
+
+.station-list__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--sand);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.station-list__item:hover {
+  background: rgba(217, 199, 160, 0.06);
+}
+.station-list__item--active {
+  background: rgba(201, 154, 82, 0.15);
+  border-color: var(--mud);
+}
+
+.station-list__tick {
+  flex: none;
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--mud-bright);
+}
+
+.station-list__name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.station-list__river {
+  display: block;
+  font-size: 11.5px;
+  color: var(--sand-dim);
+  font-family: var(--font-mono);
+}
+
+/* ---------- Map markers (Leaflet divIcon, global scope) ---------- */
+.gauge-marker {
+  position: relative;
+  width: 28px;
+  height: 38px;
+}
+.gauge-marker__ticks {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+}
+.gauge-marker__ticks span {
+  width: 3px;
+  background: var(--mud-bright);
+  border-radius: 1px;
+}
+.gauge-marker__ticks span:nth-child(1) { height: 10px; }
+.gauge-marker__ticks span:nth-child(2) { height: 18px; }
+.gauge-marker__ticks span:nth-child(3) { height: 14px; }
+.gauge-marker__dot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mud-bright);
+  box-shadow: 0 0 0 3px rgba(201, 154, 82, 0.25);
+}
+.gauge-marker--selected .gauge-marker__dot {
+  background: #7fb87c;
+  box-shadow: 0 0 0 4px rgba(127, 184, 124, 0.3);
+}
+.gauge-marker--selected .gauge-marker__ticks span {
+  background: #7fb87c;
+}
+
+/* ---------- Station detail ---------- */
+.detail-panel {
+  padding: 24px;
+}
+.detail-panel--empty {
+  color: var(--sand-dim);
+  font-size: 14px;
+}
+.detail-panel h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--paper);
+}
+.detail-panel__river {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mud-bright);
+}
+.detail-panel__loading,
+.detail-panel__error {
+  color: var(--sand-dim);
+  font-size: 13px;
+}
+.detail-panel__error {
+  color: #e0a488;
+}
+
+.param-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.param-picker__btn {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-line);
+  background: transparent;
+  color: var(--sand-dim);
+  cursor: pointer;
+}
+.param-picker__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.param-picker__btn--active {
+  border-color: var(--mud-bright);
+  color: var(--mud-bright);
+  background: rgba(201, 154, 82, 0.1);
+}
+
+.chart-wrap {
+  font-family: var(--font-mono);
+}

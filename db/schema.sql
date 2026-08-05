@@ -37,9 +37,9 @@ CREATE TABLE IF NOT EXISTS alerts (
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Placeholder for later ML predictions -- table exists now so the
--- schema does not need a breaking migration later, but nothing writes to
--- it yet.
+-- Placeholder for later ML predictions
+-- Table exists now so the schema does not need a breaking migration later,
+-- but nothing writes to it yet.
 CREATE TABLE IF NOT EXISTS predictions (
     prediction_id     BIGSERIAL PRIMARY KEY,
     station_id         TEXT NOT NULL REFERENCES stations(station_id),

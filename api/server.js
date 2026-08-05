@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors()); // allows future React frontend (different port) to call this API
 app.use(express.json());
 
+// Define and handle root route
 app.get("/", (req, res) => {
   res.json({
     message: "Memphis Watershed Health Monitor API",
