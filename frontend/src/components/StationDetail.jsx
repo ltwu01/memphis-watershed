@@ -13,7 +13,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
-import { fetchStationHistory } from "../api";
+import { fetchStationHistory, fetchAnalysis } from "../api";
 
 const PARAMETERS = [
   { key: "water_temp_c", label: "Water temp", unit: "°C" },
@@ -27,11 +27,16 @@ export default function StationDetail({ station }) {
   const [history, setHistory] = useState(null);
   const [error, setError] = useState(null);
   const [parameter, setParameter] = useState("water_temp_c");
+  const [summary, setSummary] = useState(null);
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summaryError, setSummaryError] = useState(null);
 
   useEffect(() => {
     if (!station) return;
     setHistory(null);
     setError(null);
+    setSummary(null);
+    setSummaryError(null);
     fetchStationHistory(station.station_id, 30)
       .then((data) => {
         setHistory(data);
@@ -44,6 +49,15 @@ export default function StationDetail({ station }) {
       })
       .catch((err) => setError(err.message));
   }, [station]);
+
+  function handleGenerateSummary() {
+    setSummaryLoading(true);
+    setSummaryError(null);
+    fetchAnalysis(station.station_id)
+      .then((data) => setSummary(data))
+      .catch((err) => setSummaryError(err.message))
+      .finally(() => setSummaryLoading(false));
+  }
 
   if (!station) {
     return (
@@ -131,6 +145,34 @@ export default function StationDetail({ station }) {
               </ResponsiveContainer>
             </div>
           )}
+
+          <div className="ai-summary">
+            <button
+              className="ai-summary__btn"
+              onClick={handleGenerateSummary}
+              disabled={summaryLoading}
+            >
+              {summaryLoading ? "Generating…" : "✨ Generate AI summary"}
+            </button>
+
+            {summaryError && (
+              <p className="ai-summary__error">
+                {summaryError.includes("OPENAI_API_KEY")
+                  ? "AI summaries need an OpenAI API key set in api/.env."
+                  : `Couldn't generate summary: ${summaryError}`}
+              </p>
+            )}
+
+            {summary && (
+              <div className="ai-summary__result">
+                <p>{summary.summary}</p>
+                <span className="ai-summary__note">
+                  Based on {summary.trends.length} tracked parameter(s) over the
+                  last {summary.window_days} days.
+                </span>
+              </div>
+            )}
+          </div>
         </>
       )}
     </div>

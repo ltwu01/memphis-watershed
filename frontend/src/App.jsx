@@ -3,6 +3,8 @@ import { fetchStations } from "./api";
 import MapView from "./components/MapView";
 import StationList from "./components/StationList";
 import StationDetail from "./components/StationDetail";
+import DashboardCards from "./components/DashboardCards";
+import AskWatershed from "./components/AskWatershed";
 import "./app.css";
 
 export default function App() {
@@ -20,14 +22,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <div className="header__gauge" aria-hidden="true">
+      <header className="hero">
+        <div className="hero__gauge" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
         <div>
-          <p className="header__eyebrow">Live gauge network</p>
+          <p className="hero__eyebrow">Live gauge network</p>
           <h1>Memphis Watershed Monitor</h1>
-          <p className="header__sub">
+          <p className="hero__sub">
             Real-time readings from {stations.length || "…"} USGS stations across
             the Wolf River, Nonconnah Creek, and the Mississippi River at Memphis.
           </p>
@@ -40,6 +42,8 @@ export default function App() {
           server is running. ({error})
         </p>
       )}
+
+      <DashboardCards />
 
       <main className="layout">
         <aside className="layout__sidebar">
@@ -60,6 +64,8 @@ export default function App() {
           <StationDetail station={selectedStation} />
         </div>
       </main>
+
+      <AskWatershed />
     </div>
   );
 }

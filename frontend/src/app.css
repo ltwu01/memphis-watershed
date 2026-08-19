@@ -9,7 +9,7 @@
 }
 
 /* ---------- Header ---------- */
-.header {
+.hero {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -17,7 +17,7 @@
   border-bottom: 1px solid var(--panel-line);
 }
 
-.header__eyebrow {
+.hero__eyebrow {
   margin: 0 0 6px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -26,7 +26,7 @@
   color: var(--mud-bright);
 }
 
-.header h1 {
+.hero h1 {
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-weight: 600;
@@ -35,7 +35,7 @@
   color: var(--paper);
 }
 
-.header__sub {
+.hero__sub {
   margin: 0;
   max-width: 56ch;
   color: var(--sand-dim);
@@ -43,15 +43,16 @@
   line-height: 1.5;
 }
 
-/* Staff gauge motif */
-.header__gauge {
+/* Signature motif in the hero: a small staff gauge, rising like a
+   real river-level readout. Rendered in pure CSS, no image assets. */
+.hero__gauge {
   flex: none;
   display: flex;
   align-items: flex-end;
   gap: 5px;
   height: 64px;
 }
-.header__gauge span {
+.hero__gauge span {
   width: 6px;
   border-radius: 2px 2px 0 0;
   background: linear-gradient(to top, var(--mud), var(--mud-bright));
@@ -73,7 +74,7 @@
 
 /* ---------- Main layout ---------- */
 .layout {
-  flex: 1;
+  height: 640px;
   display: grid;
   grid-template-columns: 260px 1fr 340px;
   min-height: 0;
@@ -249,4 +250,180 @@
 
 .chart-wrap {
   font-family: var(--font-mono);
+}
+
+/* ---------- Dashboard cards ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--panel-line);
+  border-bottom: 1px solid var(--panel-line);
+}
+.dashboard__card {
+  background: var(--deep);
+  padding: 18px clamp(16px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dashboard__value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--paper);
+}
+.dashboard__label {
+  font-size: 12px;
+  color: var(--sand-dim);
+}
+.dashboard__error {
+  margin: 0;
+  padding: 12px clamp(20px, 5vw, 64px);
+  color: #e0a488;
+  font-size: 13px;
+}
+
+/* ---------- AI summary (in station detail panel) ---------- */
+.ai-summary {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--panel-line);
+}
+.ai-summary__btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--mud);
+  background: rgba(201, 154, 82, 0.1);
+  color: var(--mud-bright);
+  cursor: pointer;
+}
+.ai-summary__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ai-summary__error {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #e0a488;
+}
+.ai-summary__result {
+  margin-top: 12px;
+  padding: 14px;
+  background: rgba(217, 199, 160, 0.04);
+  border-radius: 8px;
+  border: 1px solid var(--panel-line);
+}
+.ai-summary__result p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--sand);
+}
+.ai-summary__note {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--sand-dim);
+}
+
+/* ---------- Ask the watershed (page footer section) ---------- */
+.ask-watershed {
+  padding: 28px clamp(20px, 5vw, 64px) 48px;
+  border-top: 1px solid var(--panel-line);
+}
+.ask-watershed h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--paper);
+}
+.ask-watershed__form {
+  display: flex;
+  gap: 8px;
+  max-width: 640px;
+}
+.ask-watershed__form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel);
+  color: var(--sand);
+  font-size: 13.5px;
+  font-family: var(--font-body);
+}
+.ask-watershed__form input::placeholder {
+  color: var(--sand-dim);
+}
+.ask-watershed__form button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--mud);
+  background: var(--mud);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.ask-watershed__form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ask-watershed__error {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #e0a488;
+}
+.ask-watershed__result {
+  margin-top: 14px;
+  max-width: 640px;
+  padding: 14px 16px;
+  background: rgba(217, 199, 160, 0.04);
+  border-radius: 8px;
+  border: 1px solid var(--panel-line);
+}
+.ask-watershed__result p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--sand);
+}
+.ask-watershed__note {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--sand-dim);
+}
+
+/* ---------- Worst station callout ---------- */
+.worst-station {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(20px, 5vw, 64px);
+  background: rgba(184, 86, 47, 0.12);
+  border-bottom: 1px solid var(--panel-line);
+  font-size: 13px;
+  color: var(--sand);
+}
+.worst-station__badge {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--rust);
+  color: var(--paper);
+  letter-spacing: 0.02em;
+}
+
+.dashboard__note {
+  margin: 0;
+  padding: 10px clamp(20px, 5vw, 64px);
+  font-size: 12.5px;
+  color: var(--sand-dim);
+  border-bottom: 1px solid var(--panel-line);
 }
