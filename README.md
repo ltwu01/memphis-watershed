@@ -1,5 +1,7 @@
 # Memphis Watershed Health Monitor
 
+<img width="1108" height="599" alt="Memphis Watershed Example" src="https://github.com/user-attachments/assets/29aaa6a6-0b4c-4f25-81de-e68913f31abe" />
+
 Python ETL pipeline pulls real-time water data from
 USGS gauges around Memphis, cleans/normalizes it, and loads it into
 PostgreSQL. 
